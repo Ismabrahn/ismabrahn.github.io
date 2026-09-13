@@ -46,7 +46,17 @@ export const MODULES = [
   { id: 'print-orders', label: 'Impresión 3D', icon: '🖨️', viewPath: './modules/print-orders/print-view.js' },
 
   // CONTENIDO
-  { id: 'faqs', label: 'Preguntas Frecuentes', icon: '❓', viewPath: './modules/faqs/faqs-view.js' },
+  {
+    id: 'faqs',
+    label: 'Preguntas Frecuentes',
+    icon: '❓',
+    fields: [
+      { key: 'question', label: 'Pregunta', type: 'textarea', required: true },
+      { key: 'answer', label: 'Respuesta', type: 'textarea', required: true },
+      { key: 'category', label: 'Categoría', type: 'text' },
+      { key: 'sort_order', label: 'Orden', type: 'number' },
+    ],
+  },
 
   // NEGOCIO
   {
