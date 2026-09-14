@@ -3,13 +3,26 @@ export class DataTable {
     this.container = container;
     this.config = config;
     this.data = [];
+    this.error = null;
     this.onEdit = null;
     this.onDelete = null;
     this.searchTerm = '';
   }
 
   setData(data) {
-    this.data = data || [];
+    if (Array.isArray(data)) {
+      this.data = data;
+      this.error = null;
+    } else {
+      this.data = [];
+      this.error = data?.message || 'Datos inválidos recibidos del servidor';
+    }
+    this.render();
+  }
+
+  setError(message) {
+    this.error = message;
+    this.data = [];
     this.render();
   }
 
@@ -28,6 +41,11 @@ export class DataTable {
   }
 
   render() {
+    if (this.error) {
+      this.container.innerHTML = `<div class="empty-state" style="color:#dc2626;">${this.error}</div>`;
+      return;
+    }
+
     const filtered = this.getFilteredData();
     const fields = this.config.fields || [];
     const displayFields = fields.filter(f => f.key !== 'is_active' && f.key !== 'created_at' && f.key !== 'updated_at');
