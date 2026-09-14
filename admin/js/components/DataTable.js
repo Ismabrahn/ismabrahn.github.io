@@ -81,7 +81,7 @@ export class DataTable {
     this.container.querySelectorAll('[data-action="edit"]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (this.onEdit) {
-          const item = this.data.find(d => d.id === Number(btn.dataset.id));
+          const item = this.data.find(d => String(d.id) === btn.dataset.id);
           this.onEdit(item);
         }
       });
