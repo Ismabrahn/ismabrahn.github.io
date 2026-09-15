@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     formBuilder = new FormBuilder(formContainer, currentModule);
 
-    if (currentModule.fields.some(f => f.reference)) {
+    if ((currentModule.fields || []).some(f => f.reference)) {
       await loadReferenceData(formBuilder);
     }
 
